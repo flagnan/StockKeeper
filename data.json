@@ -1,0 +1,20 @@
+[
+    {
+        "item_id": "922fd46f-90e7-4e85-b707-d67474352ac0",
+        "name": "3 товар",
+        "quantity": 100,
+        "price": 23.0
+    },
+    {
+        "item_id": "85821378-6c7c-4b92-a8a7-31f2bdfbfcb9",
+        "name": "2 товар",
+        "quantity": 12,
+        "price": 12.0
+    },
+    {
+        "item_id": "e977d43b-4043-4fc6-a344-7c6d49b18032",
+        "name": "1 товар",
+        "quantity": 1,
+        "price": 1.0
+    }
+]

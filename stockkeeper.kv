@@ -1,0 +1,125 @@
+#:kivy 2.0.0
+
+<StockKeeperWidget>:
+    orientation: 'vertical'
+    padding: 10
+    spacing: 10
+    
+    name_input: name_input
+    qty_input: qty_input
+    price_input: price_input
+    search_input: search_input
+    rv: rv
+
+    BoxLayout:
+        size_hint_y: None
+        height: '40dp'
+        TextInput:
+            id: search_input
+            hint_text: 'Поиск по названию...'
+            multiline: False
+            on_text: root.filter_items(self.text)
+            
+    BoxLayout:
+        size_hint_y: None
+        height: '40dp'
+        spacing: 10
+        TextInput:
+            id: name_input
+            hint_text: 'Название товара'
+            multiline: False
+            size_hint_x: 0.4
+        TextInput:
+            id: qty_input
+            hint_text: 'Кол-во'
+            multiline: False
+            input_filter: 'int'
+            size_hint_x: 0.2
+        TextInput:
+            id: price_input
+            hint_text: 'Цена'
+            multiline: False
+            input_filter: 'float'
+            size_hint_x: 0.2
+        Button:
+            text: 'Добавить'
+            size_hint_x: 0.2
+            on_release: root.add_item()
+            
+    # Шапка таблицы
+    BoxLayout:
+        size_hint_y: None
+        height: '30dp'
+        spacing: 10
+        padding: [10, 0, 10, 0]
+        canvas.before:
+            Color:
+                rgba: 0.2, 0.2, 0.2, 1
+            Rectangle:
+                pos: self.pos
+                size: self.size
+        Label:
+            text: 'Название'
+            size_hint_x: 0.4
+            text_size: self.size
+            halign: 'left'
+            valign: 'middle'
+            bold: True
+        Label:
+            text: 'Количество'
+            size_hint_x: 0.2
+            bold: True
+        Label:
+            text: 'Цена'
+            size_hint_x: 0.2
+            bold: True
+        Label:
+            text: 'Действия'
+            size_hint_x: 0.2
+            bold: True
+
+    RecycleView:
+        id: rv
+        viewclass: 'ItemRow'
+        RecycleBoxLayout:
+            default_size: None, dp(40)
+            default_size_hint: 1, None
+            size_hint_y: None
+            height: self.minimum_height
+            orientation: 'vertical'
+            spacing: 5
+
+<ItemRow@BoxLayout>:
+    orientation: 'horizontal'
+    spacing: 10
+    padding: [10, 5, 10, 5]
+    
+    item_id: ''
+    item_name: ''
+    item_qty: ''
+    item_price: ''
+    
+    canvas.before:
+        Color:
+            rgba: 0.15, 0.15, 0.15, 1
+        Rectangle:
+            pos: self.pos
+            size: self.size
+
+    Label:
+        text: root.item_name
+        text_size: self.size
+        halign: 'left'
+        valign: 'middle'
+        size_hint_x: 0.4
+    Label:
+        text: str(root.item_qty) + ' шт.'
+        size_hint_x: 0.2
+    Label:
+        text: str(root.item_price) + ' руб.'
+        size_hint_x: 0.2
+    Button:
+        text: 'Удалить'
+        size_hint_x: 0.2
+        background_color: (0.8, 0.2, 0.2, 1)
+        on_release: app.root.delete_item(root.item_id)
